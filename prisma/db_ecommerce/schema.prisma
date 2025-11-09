@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../../src/generated/db_ecommerce/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL_DB_ECOMMERCE")
+}
+
+model User {
+  id        Int   @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}
+
+model Product {
+  id   String @id @default(uuid())
+  name String
+  price Float
+
+  @@map("products")
+}
+
+model Category {
+  id   String @id @default(uuid())
+  name String
+
+  @@map("categories")
+}
+
+model Brand {
+  id   String @id @default(uuid())
+  name String
+
+  @@map("brands")
+}

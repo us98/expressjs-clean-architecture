@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../../src/generated/db_log/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL_DB_LOG")
+}
+
+
+model logActivity {
+  id        String   @id @default(uuid())
+  userId    String
+  action    String
+  createdAt DateTime @default(now())
+}
+
+
+model LogUser {
+  id        String   @id @default(uuid())
+  userId    String
+  action    String
+  createdAt DateTime @default(now())
+
+  @@map("log_users")
+}
+
+model LogActivity {
+  id        String   @id @default(uuid())
+  activity  String
+  level     String
+  createdAt DateTime @default(now())
+
+  @@map("log_activities")
+}
